@@ -7,14 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.2.5] - 2026-11-23
+## [0.3.0] - 2026-11-30
 
 ### Changed
 
 - Update the bundled `duroxide` and `duroxide-pg` Rust dependencies to 0.2.0.
-  Before upgrading a database, review the new PostgreSQL and SQLite migrations
-  and verify rollback compatibility. Reinstalling an older npm package does
-  not undo database migrations.
+
+### Upgrading
+
+- Schedule a maintenance window for PostgreSQL. Pause deletion and pruning
+  jobs and fully drain all provider callers, including workers, clients,
+  maintenance jobs, and direct SQL callers. Apply the migrations with one
+  upgraded process before resuming traffic with upgraded callers. See the
+  [provider upgrade notes](https://github.com/microsoft/duroxide-pg/blob/v0.2.0/CHANGELOG.md#upgrading).
+- Older provider binaries reject migration `0029` at startup. Reinstalling
+  the previous npm package does not undo the database migrations. Review
+  SQLite migration and rollback compatibility separately.
 
 ## [0.2.4] - 2026-10-27
 
