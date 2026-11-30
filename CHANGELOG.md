@@ -17,9 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Align native dependency declarations with Duroxide 0.2.0 and `duroxide-pg`
-  0.2.0. Lifecycle support still requires the matching unreleased core.
-- Document named user-cleanup containment with the matching unreleased core:
+- Require published Duroxide 0.2.1 for native lifecycle support and retain
+  `duroxide-pg` 0.2.0. Both dependencies resolve from crates.io.
+- Document named user-cleanup containment in core 0.2.1:
   actual outer outcomes and valid finalized decisions survive eligible late
   failure, with per-incident native tracing instead of false `Faulted` state.
   Core and delegated lifecycle failures remain fatal. No JavaScript API,

@@ -249,7 +249,7 @@ Release manifests resolve both Rust dependencies from crates.io. Keep
 not ship `[patch.crates-io]` sections or inline `path =` overrides:
 
 ```toml
-duroxide = { version = "0.2.0", features = ["sqlite"] }
+duroxide = { version = "0.2.1", features = ["sqlite"] }
 duroxide-pg = "0.2.0"
 ```
 
@@ -435,7 +435,7 @@ Timeout requires application- or supervisor-owned process termination, even afte
 The SDK never kills the process.
 
 This contract covers core-owned execution, not every JavaScript task.
-The matching unreleased core contains named user-cleanup failures without
+Core 0.2.1 or later contains named user-cleanup failures without
 rewriting an actual outer result or valid finalized decision. It does not add
 the .NET registered-completion barrier. An SDK-invoked, awaited JavaScript
 Promise can remain active after its native future is dropped; it need not be

@@ -64,8 +64,8 @@ Independent provider and Client resources have their own lifetime.
 See the [lifecycle guide](docs/user-guide.md#runtime-lifecycle)
 for validation and an executable early-drain/repeated-stop example.
 
-These unreleased changes require a compatible core lifecycle release before distribution.
-A temporary local Cargo override provides development evidence, not a release dependency pin.
+These unreleased SDK changes require published Rust core 0.2.1 or later.
+The native build resolves the core from crates.io without a local override.
 
 ### Passive stop observation
 

@@ -51,8 +51,8 @@ main();
 
 ## Runtime Lifecycle
 
-This section requires the **unreleased** adapter and a matching core lifecycle build.
-Current published packages and temporary local core overrides do not prove release readiness.
+This section requires the **unreleased** adapter built with published Rust core
+0.2.1 or later. Core publication alone does not mean this SDK has been released.
 
 Register handlers before the first `await runtime.start()`.
 Startup returns after activation, not after shutdown. Failures reject the Promise.
@@ -137,7 +137,7 @@ A finite grace does not guarantee bounded forced cleanup.
 
 ### Native cleanup failures
 
-The matching unreleased core contains failures at named user-cleanup boundaries,
+Core 0.2.1 or later contains failures at named user-cleanup boundaries,
 not arbitrary failures in a task or language. Eligible late cleanup failure
 preserves the actual outer outcome or valid finalized turn decision.
 A nested success does not turn a failed outer operation into success.
@@ -156,8 +156,8 @@ An SDK-invoked, awaited JavaScript Promise can outlive native cleanup.
 It is not necessarily application-detached work, and this policy adds no .NET-style
 foreign-completion barrier. Keep callback-release proof separate from native drop.
 Existing first-stop budgets and termination requirements remain unchanged.
-These rules require a native build containing the new core behavior; published
-core 0.1.32 or an unchanged registry-only SDK graph does not supply it.
+These rules require a native build using core 0.2.1 or later.
+Updating only the JavaScript wrapper does not update the native core.
 
 ### Sizing the supervisor budget
 
