@@ -27,6 +27,10 @@ Node.js/TypeScript SDK for the [Duroxide](https://github.com/microsoft/duroxide)
 
 ## Quick Start
 
+Starting with SDK 0.4.0, Node.js 22 or newer is required. If you use Node.js
+18 or 20, upgrade Node.js before upgrading the SDK. SDK 0.3.0 still declares
+Node.js 18 as its minimum.
+
 ```bash
 npm install duroxide
 ```
