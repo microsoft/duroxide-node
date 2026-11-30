@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The next minor release (0.4.0) requires Node.js 22 or newer for `duroxide`
+  and its native platform packages. Upgrade from Node.js 18 or 20 before
+  installing 0.4.0. The requirement for 0.3.0 is unchanged.
+
 ## [0.3.0] - 2026-11-30
 
 ### Changed
