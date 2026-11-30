@@ -56,6 +56,11 @@ local-package smoke tests on the pull request.
 
 After the pull request is merged, release preparation is complete.
 
-Do not run `npm publish`, create a GitHub Release, or add publishing credentials
+Do not run `npm publish` or add publishing credentials, publishing workflows,
 or internal pipeline configuration. A Microsoft maintainer runs the internal
-release pipeline.
+ESRP release pipeline; npm publishing remains exclusive to that pipeline.
+
+Only when explicitly requested, a maintainer may create a notes-only GitHub
+Release on an existing immutable version tag, using the changelog and upgrade
+notes from that tag. Do not move or recreate tags or attach release assets.
+GitHub Releases do not publish npm packages.

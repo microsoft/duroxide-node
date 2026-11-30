@@ -20,7 +20,11 @@ release pipeline to build and publish the packages to npm.
 ## Publishing Boundary
 
 - Do not run `npm publish` for the Microsoft release.
-- Do not create a GitHub Release manually.
+- Only when explicitly requested, a maintainer may create a notes-only GitHub
+  Release on an existing immutable version tag, using the changelog and upgrade
+  notes from that tag. Do not move or recreate tags, attach release assets, or
+  add publishing workflows. GitHub Releases do not publish npm packages;
+  npm publishing remains exclusively in Microsoft's internal ESRP release pipeline.
 - Do not request or store Microsoft publishing credentials in this repository.
 
 For release questions, open a GitHub issue without including credentials or
