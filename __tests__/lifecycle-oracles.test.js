@@ -3,6 +3,10 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const { spawnSync } = require('node:child_process');
+const { createHash } = require('node:crypto');
+const { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require('node:fs');
+const { tmpdir } = require('node:os');
 const path = require('node:path');
 const { identifyNative } = require('../ci/smoke/native-provenance.cjs');
 const { lifecycleReport, encodedRecords } = require('../ci/lifecycle-report.cjs');
@@ -12,6 +16,67 @@ const {
   shutdownTiming, assertShutdownTiming, orderedRaceAttempt,
   pendingObserverExit,
 } = require('./helpers/lifecycle-oracles.cjs');
+
+function stagingFixture(t) {
+  const root = mkdtempSync(path.join(tmpdir(), 'duroxide-lifecycle-stage-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const directory of ['src', 'lib', '__tests__', 'ci', 'producer']) {
+    mkdirSync(path.join(root, directory));
+  }
+  for (const name of ['Cargo.toml', 'package.json', 'index.js', 'index.d.ts']) {
+    writeFileSync(path.join(root, name), '');
+  }
+  const script = path.join(root, 'ci', 'stage-lifecycle.cjs');
+  cpSync(path.join(__dirname, '..', 'ci', 'stage-lifecycle.cjs'), script);
+  const native = path.join(root, 'producer');
+  writeFileSync(path.join(native, 'duroxide.fixture.node'), 'staging-only fixture, never loaded');
+  const stage = path.join(root, 'target', 'stage');
+  return {
+    root, native, stage,
+    run(mode, lock) {
+      return spawnSync(process.execPath, [script, native, stage, mode, ...(lock ? [lock] : [])], {
+        cwd: root, encoding: 'utf8', timeout: 10_000,
+      });
+    },
+    manifest() { return JSON.parse(readFileSync(path.join(stage, 'lifecycle-native.json'), 'utf8')); },
+  };
+}
+
+test('production staging hashes the producing build lock, not the consumer workspace', t => {
+  const fixture = stagingFixture(t);
+  const lock = path.join(fixture.native, 'Cargo.lock');
+  const content = 'producing native build dependency graph\n';
+  writeFileSync(lock, content);
+  for (const consumerHasLock of [false, true]) {
+    if (consumerHasLock) writeFileSync(path.join(fixture.root, 'Cargo.lock'), 'unrelated consumer graph\n');
+    const result = fixture.run('production', lock);
+    assert.ifError(result.error);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(fixture.manifest().sources['Cargo.lock'], createHash('sha256').update(content).digest('hex'));
+  }
+});
+
+test('production staging rejects a missing producer lock even when a consumer lock exists', t => {
+  const fixture = stagingFixture(t);
+  writeFileSync(path.join(fixture.root, 'Cargo.lock'), 'unrelated consumer graph\n');
+  const result = fixture.run('production', path.join(fixture.native, 'Cargo.lock'));
+  assert.ifError(result.error);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /ENOENT.*Cargo\.lock/);
+  assert.equal(existsSync(path.join(fixture.stage, 'lifecycle-native.json')), false);
+});
+
+test('instrumented staging retains same-workspace build lock provenance', t => {
+  const fixture = stagingFixture(t);
+  const content = 'same-workspace instrumented dependency graph\n';
+  writeFileSync(path.join(fixture.root, 'Cargo.lock'), content);
+  const result = fixture.run('instrumented');
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  const manifest = fixture.manifest();
+  assert.equal(manifest.instrumented, true);
+  assert.equal(manifest.sources['Cargo.lock'], createHash('sha256').update(content).digest('hex'));
+});
 
 test('failure category does not claim quiescence for owner loss or callback release errors', () => {
   for (const message of [

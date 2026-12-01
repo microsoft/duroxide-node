@@ -57,6 +57,12 @@ jobs:
           name: binary-${{ matrix.platform }}
           path: duroxide.*.node
           if-no-files-found: error
+      - name: Upload producing build lock
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: build-lock-${{ matrix.platform }}
+          path: Cargo.lock
+          if-no-files-found: error
 
   # ── Full SDK regression suite ──────────────────────────────
   test:
@@ -81,10 +87,17 @@ jobs:
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           name: binary-linux-x64-gnu
+      - name: Download matching producing build lock
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: build-lock-linux-x64-gnu
+          path: target/lifecycle-production/build
       - name: Run tests
         run: npm run test:all
       - name: Stage isolated production lifecycle suite
-        run: node ci/stage-lifecycle.cjs . target/lifecycle-production/stage production
+        run: >-
+          node ci/stage-lifecycle.cjs . target/lifecycle-production/stage production
+          target/lifecycle-production/build/Cargo.lock
       - name: Require production lifecycle and export boundary
         run: node ci/run-lifecycle.cjs production target/lifecycle-production/stage
       - name: Upload production lifecycle evidence

@@ -6,10 +6,11 @@ const { createHash } = require('node:crypto');
 const { cpSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
 
-const [nativeDirectory, stageDirectory, mode] = process.argv.slice(2);
+const [nativeDirectory, stageDirectory, mode, buildLockFile] = process.argv.slice(2);
 assert.ok(nativeDirectory && stageDirectory && ['production', 'instrumented'].includes(mode),
-  'usage: node ci/stage-lifecycle.cjs <native-directory> <stage-directory> <production|instrumented>');
+  'usage: node ci/stage-lifecycle.cjs <native-directory> <stage-directory> <production|instrumented> [build-lock-file]');
 const root = path.resolve(__dirname, '..');
+const buildLock = buildLockFile ? path.resolve(buildLockFile) : path.join(root, 'Cargo.lock');
 const nativeRoot = realpathSync(nativeDirectory);
 const stage = path.resolve(stageDirectory);
 const target = path.join(root, 'target') + path.sep;
@@ -37,7 +38,8 @@ function record(directory) {
   }
 }
 for (const name of ['src', 'lib', '__tests__', 'ci']) record(name);
-for (const name of ['Cargo.toml', 'Cargo.lock', 'package.json', 'index.js']) sources[name] = hash(path.join(root, name));
+for (const name of ['Cargo.toml', 'package.json', 'index.js']) sources[name] = hash(path.join(root, name));
+sources['Cargo.lock'] = hash(buildLock);
 const manifest = {
   sourceRoot,
   path: realpathSync(nativePath),
