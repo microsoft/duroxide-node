@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and its native platform packages. Upgrade from Node.js 18 or 20 before
   installing 0.4.0. The requirement for 0.3.0 is unchanged.
 
+### Fixed
+
+- Explain possible runtime and install-time Node.js version causes when a
+  native platform package is missing, while preserving the original error.
+
 ## [0.3.0] - 2026-11-30
 
 ### Changed

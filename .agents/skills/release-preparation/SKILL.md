@@ -19,6 +19,11 @@ Before editing, identify:
 Follow Semantic Versioning and the policy in
 [RELEASE_POLICY.md](../../../RELEASE_POLICY.md).
 
+A runtime-floor increase is a breaking change and requires at least the next
+minor version while the SDK is on 0.x. The Node.js 22 floor on `main` must first
+ship in **0.4.0**, not 0.3.1 or any other 0.3.x release. Prepare any 0.3.x patch
+from a branch based on `v0.3.0`, preserving its Node.js 18 floor.
+
 ## 2. Synchronize npm Versions
 
 Set the target version in:
@@ -29,6 +34,12 @@ Set the target version in:
 
 All six package versions and all five optional dependency versions must match.
 Do not change the `Cargo.toml` package version as part of an npm-only release.
+
+Also synchronize `engines.node` in the root and all five platform manifests,
+including the root entry in `package-lock.json`. The 0.4.0 floor is `>=22`.
+After packing, run `node ci/smoke/check-engines.js <tarball-directory>` to check
+all six distributable manifests, not just the source files. A future intentional
+floor increase must update this check and the supported-runtime documentation.
 
 ## 3. Finalize the Changelog
 
