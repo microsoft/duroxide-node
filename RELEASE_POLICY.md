@@ -38,7 +38,7 @@ requirements.
   Release on an existing immutable version tag, using the changelog and upgrade
   notes from that tag. Do not move or recreate tags, attach release assets, or
   add publishing workflows. GitHub Releases do not publish npm packages;
-  npm publishing remains exclusively in Microsoft's internal ESRP release pipeline.
+  npm publishing remains exclusively in Microsoft's internal release pipeline.
 - Do not request or store Microsoft publishing credentials in this repository.
 
 For release questions, open a GitHub issue without including credentials or
