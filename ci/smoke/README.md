@@ -4,6 +4,9 @@ Cross-platform smoke tests that exercise the **distributable** `duroxide` npm
 package — not the source tree. Installs into a fresh temp dir, resolves the
 napi-rs platform subpackage, runs a minimal SQLite-backed orchestration.
 
+CI packs the tarballs on Node.js 24 and tests those same tarballs on Node.js
+22, 24, and 26 for each supported OS and architecture.
+
 Motivated by [microsoft/duroxide#13](https://github.com/microsoft/duroxide/issues/13):
 the Windows platform subpackage was renamed from `duroxide-win32-x64-msvc` to
 `duroxide-windows-x64` but `index.js` kept the old name, breaking every Windows

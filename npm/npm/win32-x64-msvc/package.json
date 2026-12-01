@@ -1,6 +1,6 @@
 {
   "name": "duroxide-windows-x64",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "os": [
     "win32"
   ],
@@ -18,6 +18,6 @@
   },
   "license": "MIT",
   "engines": {
-    "node": ">= 18"
+    "node": ">=22"
   }
 }

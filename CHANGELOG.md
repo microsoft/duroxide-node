@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The next minor release (0.4.0) requires Node.js 22 or newer for `duroxide`
+  and its native platform packages. Upgrade from Node.js 18 or 20 before
+  installing 0.4.0. The requirement for 0.3.0 is unchanged.
 - Require published Duroxide 0.2.1 for native lifecycle support and retain
   `duroxide-pg` 0.2.0. Both dependencies resolve from crates.io.
 - Document named user-cleanup containment in core 0.2.1:
@@ -66,6 +69,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add SQLite-only lifecycle coverage through the real wrapper.
   Cases include feature-gated provider and fault controls, repeated ordered races,
   isolated held-provider probes, and production-export checks.
+
+## [0.3.0] - 2026-11-30
+
+### Changed
+
+- Update the bundled `duroxide` and `duroxide-pg` Rust dependencies to 0.2.0.
+
+### Upgrading
+
+- Schedule a maintenance window for PostgreSQL. Pause deletion and pruning
+  jobs and fully drain all provider callers, including workers, clients,
+  maintenance jobs, and direct SQL callers. Apply the migrations with one
+  upgraded process before resuming traffic with upgraded callers. See the
+  [provider upgrade notes](https://github.com/microsoft/duroxide-pg/blob/v0.2.0/CHANGELOG.md#upgrading).
+- Older provider binaries reject migration `0029` at startup. Reinstalling
+  the previous npm package does not undo the database migrations. Review
+  SQLite migration and rollback compatibility separately.
 
 ## [0.2.4] - 2026-10-27
 
