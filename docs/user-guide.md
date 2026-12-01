@@ -4,15 +4,8 @@ This guide covers how to build workflows with duroxide-node. For architecture de
 
 ## Installation
 
-Starting with SDK 0.4.0, use Node.js 22 or newer for both installation and
-execution. SDK 0.3.0 still declares Node.js 18 as its minimum. Upgrade Node.js
-before installing 0.4.0; if you previously installed on an older Node.js version,
-reinstall with optional dependencies enabled so npm includes the native package.
-
-Use a maintained Node.js release with current security patches. Node.js 22
-reaches end of life on 2027-04-30; plan an upgrade before then. Runtime-floor
-increases require at least a minor SDK release while the SDK is on 0.x, with
-migration notes. See the [supported-runtime policy](../RELEASE_POLICY.md#supported-runtimes).
+SDK 0.4.0 and later require Node.js 22 or newer.
+SDK 0.3.0 requires Node.js 18 or newer.
 
 ```bash
 npm install duroxide

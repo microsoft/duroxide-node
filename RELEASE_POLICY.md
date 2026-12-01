@@ -20,11 +20,6 @@ release pipeline to build and publish the packages to npm.
 
 ## Supported Runtimes
 
-Use maintained Node.js releases and current security patches. Review the
-[Node.js release schedule](https://nodejs.org/en/about/previous-releases) before
-each release; Node.js 22 reaches end of life on 2027-04-30. Plan runtime-floor
-increases before end of life and document their migration requirements.
-
 A runtime-floor increase requires at least the next minor SDK version on 0.x.
 The Node.js 22 floor on `main` must first ship in 0.4.0, not a 0.3.x patch.
 Prepare 0.3.x patches from a branch based on `v0.3.0`, keeping its Node.js 18
