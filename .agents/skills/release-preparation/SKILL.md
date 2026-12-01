@@ -5,8 +5,8 @@ description: Preparing a duroxide-node npm release PR without publishing. Use wh
 
 # Preparing a duroxide-node Release
 
-Prepare the public release changes for review. Publishing is performed separately
-by a Microsoft maintainer through the internal release pipeline.
+Prepare the public release changes for review. Registry publishing is performed
+separately by a Microsoft maintainer through the internal release pipeline.
 
 ## 1. Confirm the Release
 
@@ -65,13 +65,17 @@ local-package smoke tests on the pull request.
 
 ## 5. Maintainer Handoff
 
-After the pull request is merged, release preparation is complete.
+After the pull request is merged, the release-preparation PR work is complete.
+The release process also requires a notes-only GitHub Release for every release
+tag.
 
 Do not run `npm publish` or add publishing credentials, publishing workflows,
 or internal pipeline configuration. A Microsoft maintainer runs the internal
 release pipeline; npm publishing remains exclusive to that pipeline.
 
-Only when explicitly requested, a maintainer may create a notes-only GitHub
-Release on an existing immutable version tag, using the changelog and upgrade
-notes from that tag. Do not move or recreate tags or attach release assets.
-GitHub Releases do not publish npm packages.
+Create the required notes-only GitHub Release on the existing immutable version
+tag, using the changelog and upgrade notes from that tag. Creating a new tag
+requires explicit developer authorization. The developer's request controls
+timing: the GitHub Release may precede or follow npm publication and is
+independent of internal registry publication. Do not move or recreate tags or
+upload package assets. GitHub Releases do not publish npm packages.

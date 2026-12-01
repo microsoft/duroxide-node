@@ -1,8 +1,8 @@
 # Release Policy
 
 `duroxide` and its platform packages are published to npm by Microsoft's
-internal open-source release infrastructure. Publishing credentials and release
-execution remain outside this repository.
+internal open-source release infrastructure. Registry publishing credentials
+and execution remain outside this repository.
 
 ## Contributor Workflow
 
@@ -34,11 +34,14 @@ requirements.
 ## Publishing Boundary
 
 - Do not run `npm publish` for the Microsoft release.
-- Only when explicitly requested, a maintainer may create a notes-only GitHub
-  Release on an existing immutable version tag, using the changelog and upgrade
-  notes from that tag. Do not move or recreate tags, attach release assets, or
-  add publishing workflows. GitHub Releases do not publish npm packages;
-  npm publishing remains exclusively in Microsoft's internal release pipeline.
+- Every release tag must have a notes-only GitHub Release, using the changelog
+  and upgrade notes from that tag. Create it on the existing immutable version
+  tag; creating a new tag requires explicit developer authorization.
+- The developer's request controls timing: the GitHub Release may precede or
+  follow npm publication and is independent of internal registry publication.
+  Do not move or recreate tags, upload package assets, or add publishing
+  workflows. GitHub Releases do not publish npm packages; npm publishing
+  remains exclusively in Microsoft's internal release pipeline.
 - Do not request or store Microsoft publishing credentials in this repository.
 
 For release questions, open a GitHub issue without including credentials or
