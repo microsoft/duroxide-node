@@ -6,6 +6,8 @@ This guide covers how to build workflows with duroxide-node. For architecture de
 
 SDK 0.4.0 and later require Node.js 22 or newer.
 SDK 0.3.0 requires Node.js 18 or newer.
+GitHub package assets ended with 0.2.4; new GitHub Releases are notes-only.
+Install packages from npm.
 
 ```bash
 npm install duroxide

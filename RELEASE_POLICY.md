@@ -22,22 +22,36 @@ release pipeline to build and publish the packages to npm.
 
 A runtime-floor increase requires at least the next minor SDK version on 0.x.
 The Node.js 22 floor on `main` must first ship in 0.4.0, not a 0.3.x patch.
-Prepare 0.3.x patches from a branch based on `v0.3.0`, keeping its Node.js 18
-floor. See the [user guide](docs/user-guide.md#installation) for installation
-requirements.
+No further 0.3.x releases are planned from the current release pipeline.
+See the [user guide](docs/user-guide.md#installation) for installation requirements.
 
 ## Publishing Boundary
 
 - Do not run `npm publish` for the Microsoft release.
-- Every release tag must have a notes-only GitHub Release, using the changelog
-  and upgrade notes from that tag. Create it on the existing immutable version
-  tag; creating a new tag requires explicit developer authorization.
+- Going forward, every new SDK version tag (`vX.Y.Z`, including prereleases)
+  must have a notes-only GitHub Release using that tag's changelog and upgrade
+  notes. `npm-v*` tags are not SDK release tags. Existing historical releases
+  and assets stay unchanged; this rule does not require historical backfills.
+- Creating a tag requires explicit developer authorization for the exact
+  approved release commit. The notes step never creates tags: verify the
+  existing immutable tag points to that commit and use `--verify-tag`.
+  Confirm `Build & Smoke` passed for the approved release commit; its packed
+  engines check covers GitHub-built tarballs, not internal-pipeline artifacts.
 - The developer's request controls timing: the GitHub Release may precede or
   follow npm publication and is independent of internal registry publication.
-  Do not move or recreate tags, upload package assets, or add publishing
-  workflows. GitHub Releases do not publish npm packages; npm publishing
-  remains exclusively in Microsoft's internal release pipeline.
+  Ask for timing if unspecified. An explicit request to publish notes approves
+  that action; tag authorization alone does not. A safe draft may be prepared.
+  If notes precede npm, mark npm publication pending; if publication is abandoned,
+  update those notes to say the version was not published.
+- Check existing release state, notes, and assets before acting. Never create
+  duplicates; stop on inconsistencies rather than altering historical assets.
+  Use `--latest=false` for older/non-highest stable releases and `--prerelease`
+  for prereleases. Do not move, recreate, or delete tags, upload package assets,
+  or add publishing workflows. GitHub Releases do not publish npm packages;
+  npm publishing remains exclusively in Microsoft's internal release pipeline.
 - Do not request or store Microsoft publishing credentials in this repository.
+
+GitHub package assets ended with 0.2.4; install packages from npm.
 
 For release questions, open a GitHub issue without including credentials or
 internal pipeline configuration.

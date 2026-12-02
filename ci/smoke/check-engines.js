@@ -4,7 +4,6 @@
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const { readdirSync } = require('node:fs');
-const path = require('node:path');
 
 const packageNames = [
   'duroxide',
@@ -19,8 +18,8 @@ function checkPackedEngines(directory) {
   const manifests = readdirSync(directory)
     .filter((name) => name.endsWith('.tgz'))
     .map((name) => JSON.parse(execFileSync(
-      'tar', ['-xOf', path.resolve(directory, name), 'package/package.json'],
-      { encoding: 'utf8' },
+      'tar', ['-xOf', name, 'package/package.json'],
+      { cwd: directory, encoding: 'utf8' },
     )));
 
   assert.deepEqual(

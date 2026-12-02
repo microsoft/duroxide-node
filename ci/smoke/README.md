@@ -10,7 +10,8 @@ Floating smoke versions use `check-latest: true` to pick up current security
 patches rather than an older runner-cached version.
 
 Before uploading tarballs, `node ci/smoke/check-engines.js tarballs` checks the
-packed `package.json` for the main package and all five platform packages.
+packed `package.json` for the main package and all five platform packages built
+by GitHub CI. It does not verify packages built by the internal release pipeline.
 All six `engines.node` values must match and must explicitly be `>=22`; agreement
 on a missing or outdated floor is rejected. Run the focused packaging and
 loader tests without a native build or database:

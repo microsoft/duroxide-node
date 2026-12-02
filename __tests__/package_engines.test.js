@@ -3,7 +3,7 @@
 
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
-const { execFileSync } = require('node:child_process');
+const { execFileSync, spawnSync } = require('node:child_process');
 const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -23,13 +23,33 @@ function packedManifests(t, change = () => {}) {
   for (const [index, manifest] of manifests.entries()) {
     writeFileSync(path.join(packageDirectory, 'package.json'), JSON.stringify(manifest));
     execFileSync('tar', [
-      '-czf', path.join(directory, `${index}.tgz`), '-C', root, 'package/package.json',
-    ]);
+      '-czf', path.join('tarballs', `${index}.tgz`), 'package/package.json',
+    ], { cwd: root });
   }
   return directory;
 }
 
 describe('packed runtime requirements', () => {
+  it('the CLI succeeds on valid tarballs and fails when all six have the wrong floor', (t) => {
+    const checker = path.join(__dirname, '..', 'ci', 'smoke', 'check-engines.js');
+    for (const floor of ['>=22', '>=18']) {
+      const directory = packedManifests(t, (manifests) => {
+        for (const manifest of manifests) manifest.engines.node = floor;
+      });
+      const child = spawnSync(process.execPath, [checker, path.basename(directory)], {
+        cwd: path.dirname(directory), encoding: 'utf8', timeout: 10000,
+      });
+      assert.ifError(child.error);
+      if (floor === '>=22') {
+        assert.equal(child.status, 0, child.stderr);
+        assert.match(child.stdout, /All six packed engines.node values match >=22/);
+      } else {
+        assert.notEqual(child.status, 0);
+        assert.match(child.stderr, /must declare engines.node >=22/);
+      }
+    }
+  });
+
   it('accepts all six tarballs with engines.node >=22', (t) => {
     checkPackedEngines(packedManifests(t));
   });
