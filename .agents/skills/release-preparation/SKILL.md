@@ -19,10 +19,9 @@ Before editing, identify:
 Follow Semantic Versioning and the policy in
 [RELEASE_POLICY.md](../../../RELEASE_POLICY.md).
 
-A runtime-floor increase is a breaking change and requires at least the next
-minor version while the SDK is on 0.x. The Node.js 22 floor on `main` must first
-ship in **0.4.0**, not 0.3.1 or any other 0.3.x release.
-No further 0.3.x releases are planned from the current release pipeline.
+A runtime-floor increase is a breaking change requiring at least the next minor
+version on 0.x. Maintenance releases are outside the current release flow and
+require a separate approved plan.
 
 ## 2. Synchronize npm Versions
 
@@ -36,7 +35,8 @@ All six package versions and all five optional dependency versions must match.
 Do not change the `Cargo.toml` package version as part of an npm-only release.
 
 Also synchronize `engines.node` in the root and all five platform manifests,
-including the root entry in `package-lock.json`. The 0.4.0 floor is `>=22`.
+including the root entry in `package-lock.json`; the manifests define the
+supported floor.
 After packing, run `node ci/smoke/check-engines.js <tarball-directory>` to check
 all six distributable manifests, not just the source files. A future intentional
 floor increase must update this check, the loader hint in `lib/duroxide.js`,
@@ -64,16 +64,13 @@ Create a pull request targeting `main`.
 
 GitHub Actions validates the full SDK test suite, cross-platform builds, and
 local-package smoke tests on the pull request.
-Confirm the `Build & Smoke` workflow succeeds before merging and for the exact
-approved release commit before tagging or publishing GitHub notes.
+Confirm the `Build & Smoke` workflow succeeds before merging.
 
 ## 5. Maintainer Handoff
 
 After the pull request is merged, the release-preparation PR work is complete.
-Going forward, the release process requires a notes-only GitHub Release for each
-new SDK version tag (`vX.Y.Z`, including prereleases), not `npm-v*` tags.
-Existing historical releases and assets remain unchanged; do not backfill them
-as part of this procedure. GitHub package assets ended with 0.2.4; install from npm.
+Every new SDK version tag requires notes-only GitHub release notes.
+Adopting this policy does not change existing tags or releases.
 
 Do not run `npm publish` or add publishing credentials, publishing workflows,
 or internal pipeline configuration. A Microsoft maintainer runs the internal
@@ -91,24 +88,20 @@ only that tag with `git push origin "refs/tags/$TAG"`. Never move or delete tags
 
 ### GitHub Notes
 
-The notes step never creates a tag. Fetch the existing remote tag without force
-and compare `git rev-parse "$TAG^{commit}"` with the exact approved release SHA.
-Stop if the remote tag is missing or the commits differ. Inspect existing
-GitHub release state, body, and assets before acting; do not create duplicates
-or modify historical releases/assets. Stop on inconsistent state.
-
-Use the tagged changelog and upgrade notes. Ask which order to use if timing is
-unspecified: GitHub notes may precede or follow npm, independently of registry
-publication. An explicit developer request to publish notes is approval; do not
-ask again for the same action. Tag authorization alone is not notes-publication
-approval. Without publication approval, a safe draft may be prepared.
-
-Create notes with `gh release create "$TAG" --verify-tag --notes-file "$NOTES_FILE"`,
-adding `--draft` for draft preparation, `--latest=false` for older/non-highest
-stable versions, and `--prerelease` for prereleases. Check these flags when
-publishing an existing draft too. Do not upload package assets.
-
-If notes are published before npm, include "npm publication pending" and update
-the status when npm publication is confirmed. If publication is abandoned,
-update those notes to say the version was not published; never move or delete
-the tag. GitHub Releases do not publish npm packages.
+1. The notes step never creates a tag. Fetch the existing remote tag without
+   force; compare `git rev-parse "$TAG^{commit}"` with the approved release SHA
+   and confirm `Build & Smoke` passed for that commit. Stop on a missing tag or
+   mismatched SHA. Inspect existing release state, body, and assets; stop on
+   inconsistencies; reuse a matching approved draft instead of creating a
+   duplicate, and do not alter unrelated existing releases.
+2. Use the tagged changelog and upgrade notes. Ask for timing if unspecified:
+   notes may precede or follow npm. An explicit request to publish notes is
+   approval; tag authorization alone is not. Without publication approval,
+   prepare only a safe draft.
+3. Use `gh release create "$TAG" --verify-tag --notes-file "$NOTES_FILE"`,
+   adding `--draft` for preparation, `--latest=false` for older/non-highest
+   stable versions, and `--prerelease` for prereleases. Check these flags when
+   publishing an approved draft too. Do not upload package assets.
+4. If notes precede npm, include "npm publication pending". Update those notes
+   when publication is confirmed, or state that the version was not published
+   if abandoned. Never move or delete the tag.
